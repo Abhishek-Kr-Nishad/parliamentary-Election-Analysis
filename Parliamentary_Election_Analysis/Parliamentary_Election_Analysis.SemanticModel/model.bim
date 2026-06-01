@@ -1,0 +1,1664 @@
+{
+  "compatibilityLevel": 1567,
+  "model": {
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.138.1452.0 (24.11)"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Candidates Per Constituency\",\"Electors\",\"Voters Turn Out\",\"Repoll\",\"State Wise Seats Won\",\"Party Wise Seats Won\",\"Winning Candidates Analysis\"]"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "en-US",
+    "cultures": [
+      {
+        "name": "en-US",
+        "linguisticMetadata": {
+          "content": {
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "relationships": [
+      {
+        "name": "AutoDetected_1627535c-a331-4249-8799-3cb768eeef0c",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "one",
+        "fromColumn": "STATE/UT",
+        "fromTable": "Electors",
+        "toColumn": "State/UT",
+        "toTable": "Candidates Per Constituency"
+      },
+      {
+        "name": "018a8d99-ecd6-491c-84be-8c79bb63657a",
+        "fromColumn": "Date of Re-Poll",
+        "fromTable": "Repoll",
+        "joinOnDateBehavior": "datePartOnly",
+        "toColumn": "Date",
+        "toTable": "LocalDateTable_f32c88de-50a1-4fa5-b14b-17f8b30485b2"
+      },
+      {
+        "name": "AutoDetected_4a987294-68e6-44bc-990e-affd3d572070",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "one",
+        "fromColumn": "Name of State/UT",
+        "fromTable": "Repoll",
+        "toColumn": "NAME OF State/UT",
+        "toTable": "Voters Turn Out"
+      },
+      {
+        "name": "AutoDetected_c3772cbd-f73f-470c-8958-f3b4b1345909",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "one",
+        "fromColumn": "Name of State/UT",
+        "fromTable": "Winning Candidates Analysis",
+        "toColumn": "NAME OF State/UT",
+        "toTable": "Voters Turn Out"
+      },
+      {
+        "name": "b7fbc6f1-63fd-3388-48fa-4934e9c240f3",
+        "crossFilteringBehavior": "bothDirections",
+        "fromCardinality": "one",
+        "fromColumn": "NAME OF State/UT",
+        "fromTable": "Voters Turn Out",
+        "toColumn": "STATE/UT",
+        "toTable": "Electors"
+      },
+      {
+        "name": "65c88580-b0ba-d960-e177-c9f6a8cf67a9",
+        "fromColumn": "STATE NAME",
+        "fromTable": "State Wise Seats Won",
+        "toColumn": "Name of State/UT",
+        "toTable": "Winning Candidates Analysis"
+      },
+      {
+        "name": "21ac1da2-877c-ae6c-b483-c77db206b998",
+        "fromColumn": "State Name",
+        "fromTable": "Party Wise Seats Won",
+        "toColumn": "Name of State/UT",
+        "toTable": "Winning Candidates Analysis"
+      }
+    ],
+    "sourceQueryCulture": "en-IN",
+    "tables": [
+      {
+        "name": "Candidates Per Constituency",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "State/UT",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "8f19ad25-c53a-4de0-85ff-ee0dcfc1a53a",
+            "sourceColumn": "State/UT",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "No. of Seats",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b97c8eae-7f78-4155-9799-3c46d20d0806",
+            "sourceColumn": "No. of Seats",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": ">1 < =15",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "4189acc7-e180-44aa-8142-32a4ce3e1d75",
+            "sourceColumn": ">1 < =15",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": ">15 < =31",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "991fe1e6-c3a5-4967-aa50-b6480bbbcd98",
+            "sourceColumn": ">15 < =31",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": ">31 < =47",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a74079ed-8440-44ab-a45b-ab1d24ea2c5a",
+            "sourceColumn": ">31 < =47",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": ">47 < =63",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "fb069fbf-c02d-4eec-ad01-478ee4a846a2",
+            "sourceColumn": ">47 < =63",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": ">63",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "62036616-ebbd-4a06-926c-2d92c61b8c0c",
+            "sourceColumn": ">63",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Candidates",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "91528eb4-41e5-48d7-82a0-cad31f92eb38",
+            "sourceColumn": "Total Candidates",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Min Canditate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "95f637c4-d44b-4884-9580-6eadbcfa5f90",
+            "sourceColumn": "Min Canditate",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Max Canditate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "b4584b1f-f052-4a69-9375-4f1eaa5c5c21",
+            "sourceColumn": "Max Canditate",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Avg Canditate",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e6c726cc-cac5-49c0-87e8-5aff82a7c354",
+            "sourceColumn": "Avg Canditate",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "16429e0f-1c88-4a7c-a464-d17496b21c7e",
+        "partitions": [
+          {
+            "name": "Candidates Per Constituency",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\8-Number-of-Candidates-Per-Constituency(Cleaned).xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"State/UT\", type text}, {\"No. of Seats\", Int64.Type}, {\">1 < =15\", Int64.Type}, {\">15 < =31\", Int64.Type}, {\">31 < =47\", Int64.Type}, {\">47 < =63\", Int64.Type}, {\">63\", Int64.Type}, {\"Total Candidates\", Int64.Type}, {\"Min Canditate\", Int64.Type}, {\"Max Canditate\", Int64.Type}, {\"Avg Canditate\", Int64.Type}}),",
+                "    #\"Removed Bottom Rows\" = Table.RemoveLastN(#\"Changed Type\",1)",
+                "in",
+                "    #\"Removed Bottom Rows\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Electors",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "STATE/UT",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "f2e0a172-4dfb-4efb-a2a4-04893e041337",
+            "sourceColumn": "STATE/UT",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "M",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "39be1c65-2409-4160-a0f4-63ffe7a5d175",
+            "sourceColumn": "M",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "F",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "9816e1d9-b8f3-4d68-9208-c0cf039c3847",
+            "sourceColumn": "F",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "TG",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c654bdd6-7864-4e23-ba29-2af5cef34fdf",
+            "sourceColumn": "TG",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "TOTAL",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "27d02fb6-6cdc-43ad-98bc-c7feb07cfcbd",
+            "sourceColumn": "TOTAL",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "c404f67c-afbb-4958-a173-3421aca62e08",
+        "partitions": [
+          {
+            "name": "Electors",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\9-State-Wise-Number-Of-Electors(Cleaned).xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"SL. NO.\", Int64.Type}, {\"STATE/UT\", type text}, {\"M\", Int64.Type}, {\"F\", Int64.Type}, {\"TG\", Int64.Type}, {\"TOTAL\", Int64.Type}}),",
+                "    #\"Removed Columns\" = Table.RemoveColumns(#\"Changed Type\",{\"SL. NO.\"}),",
+                "    #\"Removed Bottom Rows\" = Table.RemoveLastN(#\"Removed Columns\",1)",
+                "in",
+                "    #\"Removed Bottom Rows\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Voters Turn Out",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          },
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          }
+        ],
+        "columns": [
+          {
+            "name": "NAME OF State/UT",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "9bd46d67-d48b-423a-86e3-1e0ed708a7e1",
+            "sourceColumn": "NAME OF State/UT",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Polling Stations",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a2b4ea8f-cc65-46c5-b0e3-918d79aba407",
+            "sourceColumn": "Polling Stations",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Electors",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "1ed15016-9d34-4446-99f0-63a333a4531f",
+            "sourceColumn": "Total Electors",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Voted on EVM",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c9b0bb6b-f5db-4bfc-8618-f19919d0e8a9",
+            "sourceColumn": "Voted on EVM",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Voted on POSTAL",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "141d576b-7307-40b3-b5ba-cb219c447126",
+            "sourceColumn": "Voted on POSTAL",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Voters",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "eede802a-c8e8-40f0-abbc-0233dcd0223d",
+            "sourceColumn": "Total Voters",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "VTR %",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "213144ec-ad23-4532-984b-4e1e62421aff",
+            "sourceColumn": "VTR %",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "a3b2029c-2c78-4b43-af34-415b3256f16f",
+        "partitions": [
+          {
+            "name": "Voters Turn Out",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\12-State-Wise-Voters-Turn-Out(Cleaned).xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"NAME OF State/UT\", type text}, {\"Polling Stations\", Int64.Type}, {\"Total Electors\", Int64.Type}, {\"Voted on EVM\", Int64.Type}, {\"Voted on POSTAL\", Int64.Type}, {\"Total Voters\", Int64.Type}, {\"VTR %\", type number}}),",
+                "    #\"Removed Bottom Rows\" = Table.RemoveLastN(#\"Changed Type\",1)",
+                "in",
+                "    #\"Removed Bottom Rows\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Repoll",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "Name"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Name of State/UT",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6ab8ad19-c392-4e8d-94b6-edf551dd3c20",
+            "sourceColumn": "Name of State/UT",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total No. of Polling Station in PC",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ab64f490-48c6-447d-8231-25749650609b",
+            "sourceColumn": "Total No. of Polling Station in PC",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "PC No.",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2df3881e-c696-4032-8d08-29aca042f2f1",
+            "sourceColumn": "PC No.",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Name of PC",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "1c4cb06f-5a95-4283-85a0-bdc6d0c1b163",
+            "sourceColumn": "Name of PC",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total No. of Polling Station Where Repoll Held",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "59876bd9-f5a1-42f0-88e9-e8f3e4b96ff0",
+            "sourceColumn": "Total No. of Polling Station Where Repoll Held",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Date of Re-Poll",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "55966235-3a05-46f1-b1d8-bfb45d765220",
+            "sourceColumn": "Date of Re-Poll",
+            "summarizeBy": "none",
+            "variations": [
+              {
+                "name": "Variation",
+                "defaultHierarchy": {
+                  "hierarchy": "Date Hierarchy",
+                  "table": "LocalDateTable_f32c88de-50a1-4fa5-b14b-17f8b30485b2"
+                },
+                "isDefault": true,
+                "relationship": "018a8d99-ecd6-491c-84be-8c79bb63657a"
+              }
+            ]
+          }
+        ],
+        "lineageTag": "07f788e8-3d6a-4d20-9352-51ce5edd67b8",
+        "partitions": [
+          {
+            "name": "Repoll",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\16-Details-of-Repoll-Held(Cleaned).xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Name of State/UT\", type text}, {\"Total No. of Polling Station in PC\", Int64.Type}, {\"PC No.\", Int64.Type}, {\"Name of PC\", type text}, {\"Total No. of Polling Station Where Repoll Held\", Int64.Type}, {\"Date of Re-Poll\", type date}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_9a29d55f-6f8f-4ca7-8f14-a89d35d667fb",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "d7abe7f6-381a-4fd1-910d-5a8387925830",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "1fb277ce-770e-4873-aad3-c1c097de2ced",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "0db70de0-269a-496f-a890-df16329ec2f8",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "f681d1fc-ff9b-465d-bf5d-e61405c2af69",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "5d9cba21-e758-4639-be8c-8240d65527a3",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "b2d07aae-fada-409b-810e-ad5789b9fbfc",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "42859f81-f269-4e54-8d2a-a49e7b273a3c",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "e27421d4-7413-49a1-8950-6b3225156f91",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "66531c2e-0a5f-4c97-abd8-8405fed4aa21",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "a47afcee-81e7-44a3-912c-84be98e7fd39",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "fc2f23d4-2d64-4584-b55f-22bd473a51dd",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "aee5ea47-5a0e-4532-9e7d-12ae815a49f4"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "b0a576b3-1cb2-41f7-8590-fef19b7ba91d",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_9a29d55f-6f8f-4ca7-8f14-a89d35d667fb",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "LocalDateTable_f32c88de-50a1-4fa5-b14b-17f8b30485b2",
+        "annotations": [
+          {
+            "name": "__PBI_LocalDateTable",
+            "value": "true"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "09bb877d-7b70-4457-8a2c-039c390fde84",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Year",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "22ec5d32-526b-4f99-b75a-583f7af9a45a",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "8f33bada-9b58-426e-a263-303211070a90",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Month",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "fa2e37d0-d4b2-4a44-85d4-edabb9642a74",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "14d8f378-8eec-462b-9670-ae2cc63a4fda",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Quarter",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Qtr \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "e5f911ac-925f-4666-8a00-b44c89aae639",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Day",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "692c8efe-b010-4053-b6a7-77730f9d60da",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Date Hierarchy",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Year",
+                "column": "Year",
+                "lineageTag": "bde1817f-6952-47df-95fa-c0f4685ccb6e",
+                "ordinal": 0
+              },
+              {
+                "name": "Quarter",
+                "column": "Quarter",
+                "lineageTag": "8ffdbda5-ca7b-4c0d-be7f-6c0e23cfe0a8",
+                "ordinal": 1
+              },
+              {
+                "name": "Month",
+                "column": "Month",
+                "lineageTag": "3e49abea-24d6-4957-b952-ca3c17c5c384",
+                "ordinal": 2
+              },
+              {
+                "name": "Day",
+                "column": "Day",
+                "lineageTag": "4567f18d-236d-46b8-8100-4cdb535579f3",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "6060db99-02fb-414c-a1db-4149dc61a6be"
+          }
+        ],
+        "isHidden": true,
+        "lineageTag": "3f7739c5-0926-45a8-92eb-ffe2b5efc2b5",
+        "partitions": [
+          {
+            "name": "LocalDateTable_f32c88de-50a1-4fa5-b14b-17f8b30485b2",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(Year(MIN('Repoll'[Date of Re-Poll])), 1, 1), Date(Year(MAX('Repoll'[Date of Re-Poll])), 12, 31))",
+              "type": "calculated"
+            }
+          }
+        ],
+        "showAsVariationsOnly": true
+      },
+      {
+        "name": "State Wise Seats Won",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "Name"
+          }
+        ],
+        "columns": [
+          {
+            "name": "STATE NAME",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "ab6ab82a-d85b-4cb6-8844-2e236144537e",
+            "sourceColumn": "STATE NAME",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Party Type",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a3e9d1c2-0dda-4fac-bb63-bd0bc72bf65a",
+            "sourceColumn": "Party Type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Party Name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "92dde35b-a462-4a02-9c9c-191f05ee1b80",
+            "sourceColumn": "Party Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total Valid Votes Polled in the State",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "683a9d88-dc7d-47b9-94be-e526730291dd",
+            "sourceColumn": "Total Valid Votes Polled in the State",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Electors in the State",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "7518be7e-bd23-4e6f-a0e7-21ce11ba53f6",
+            "sourceColumn": "Total Electors in the State",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Seats Won",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ce6e65bc-cecd-415f-93d8-9d0816f5e3f0",
+            "sourceColumn": "Seats Won",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Valid Votes Polled by Party",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "60c26efb-bd19-4c83-b200-d6dcb24b8119",
+            "sourceColumn": "Total Valid Votes Polled by Party",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "% Valid Votes Polled by Party",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "bd5787b9-85ef-494b-a07e-c8e0c2a4d2b8",
+            "sourceColumn": "% Valid Votes Polled by Party",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "e0266c66-c1a3-4906-aef3-b200f868093b",
+        "partitions": [
+          {
+            "name": "State Wise Seats Won",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\17-State-Wise-Seat-Won-&-Valid-Votes-Polled-by-Political-Parties(Cleaned).xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"STATE NAME\", type text}, {\"Party Type\", type text}, {\"Party Name\", type text}, {\"Total Valid Votes Polled in the State\", Int64.Type}, {\"Total Electors in the State\", Int64.Type}, {\"Seats Won\", Int64.Type}, {\"Total Valid Votes Polled by Party\", Int64.Type}, {\"% Valid Votes Polled by Party\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Party Wise Seats Won",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "Name"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Party Name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "dafbfdec-ba13-448a-ae7f-fd71c0b74c49",
+            "sourceColumn": "Party Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Party Type",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "d9336b7c-175f-420c-a6c8-9bb2b695e816",
+            "sourceColumn": "Party Type",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "State Name",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "38b4e50d-ff48-426e-9b30-ad423d53eb42",
+            "sourceColumn": "State Name",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Total Valid Votes Polled In State",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "db85a60d-a1a3-4377-891b-dc5cd727a97a",
+            "sourceColumn": "Total Valid Votes Polled In State",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Electors In The State",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f2645c2c-4bc1-4298-a9ad-23832fed44ec",
+            "sourceColumn": "Total Electors In The State",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Seat Won",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "fed8a9dc-c69c-413e-8511-5e1c1b521881",
+            "sourceColumn": "Seat Won",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Total Valid Votes Polled By Party",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "cd8a4241-33d4-4e96-b713-d0e7488321e7",
+            "sourceColumn": "Total Valid Votes Polled By Party",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Percentage(%) Of Valid Votes Polled By Party",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "dataType": "double",
+            "lineageTag": "c3251335-d365-4b6c-abc0-014ed2a4597e",
+            "sourceColumn": "Percentage(%) Of Valid Votes Polled By Party",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "f3d4b169-6d28-4c73-a6eb-349742a0ad13",
+        "partitions": [
+          {
+            "name": "Party Wise Seats Won",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\18-Party-Wise-Seat-Won-&-Valid-Votes-Polled-in-Each-State20241225122257.xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Party Name\", type text}, {\"Party Type\", type text}, {\"State Name\", type text}, {\"Total Valid Votes Polled In State\", Int64.Type}, {\"Total Electors In The State\", Int64.Type}, {\"Seat Won\", Int64.Type}, {\"Total Valid Votes Polled By Party\", Int64.Type}, {\"Percentage(%) Of Valid Votes Polled By Party\", type number}})",
+                "in",
+                "    #\"Changed Type\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Winning Candidates Analysis",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navigation"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Name of State/UT",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "226366bc-392d-4462-a424-2c32eb986f19",
+            "sourceColumn": "Name of State/UT",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "No. Of Seats",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2bc7c545-7cef-468e-9390-aa7a358d86e2",
+            "sourceColumn": "No. Of Seats",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with <= 10%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a913e513-38b3-46e9-beef-62e32211477c",
+            "sourceColumn": "Winner with <= 10%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with > 10% to <= 20%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "aa35ca25-e6a7-4570-ab05-d9492d3cb21a",
+            "sourceColumn": "Winner with > 10% to <= 20%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with > 20% to <=30%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "5dae779e-3759-4667-82ce-45c472b3beda",
+            "sourceColumn": "Winner with > 20% to <=30%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with >30% to <=40%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "6315069a-71e7-4948-aa90-a0ca5721765f",
+            "sourceColumn": "Winner with >30% to <=40%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with >40% to <=50%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2c0bffbb-3b04-4cb7-9f06-825c5ee5c5dd",
+            "sourceColumn": "Winner with >40% to <=50%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with >50% to <=60%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "40b6ad79-6a22-4ad8-8ffa-7b08c36467fa",
+            "sourceColumn": "Winner with >50% to <=60%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with >60% to <=70%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "3bf1760c-c190-447f-93ca-04f1814cf027",
+            "sourceColumn": "Winner with >60% to <=70%",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Winner with > 70%",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "baccfeff-2ffe-47ce-a54d-3f3f2cc7b0cd",
+            "sourceColumn": "Winner with > 70%",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "0257f796-9d7e-4df0-9b24-5cb7e3eb3d60",
+        "partitions": [
+          {
+            "name": "Winning Candidates Analysis",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Excel.Workbook(File.Contents(\"C:\\Users\\HP\\Desktop\\Powerbi data\\30-WINNING-CANDIDATES-ANALYSIS-OVER-TOTAL-VALID-VOTES.xls\"), null, true),",
+                "    Worksheet1 = Source{[Name=\"Worksheet\"]}[Data],",
+                "    #\"Promoted Headers\" = Table.PromoteHeaders(Worksheet1, [PromoteAllScalars=true]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(#\"Promoted Headers\",{{\"Name of State/UT\", type text}, {\"No. Of Seats\", Int64.Type}, {\"Winner with <= 10%\", Int64.Type}, {\"Winner with > 10% to <= 20%\", Int64.Type}, {\"Winner with > 20% to <=30%\", Int64.Type}, {\"Winner with >30% to <=40%\", Int64.Type}, {\"Winner with >40% to <=50%\", Int64.Type}, {\"Winner with >50% to <=60%\", Int64.Type}, {\"Winner with >60% to <=70%\", Int64.Type}, {\"Winner with > 70%\", Int64.Type}}),",
+                "    #\"Removed Bottom Rows\" = Table.RemoveLastN(#\"Changed Type\",1)",
+                "in",
+                "    #\"Removed Bottom Rows\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "Measures Table",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "ea848c6031d5462db014361fb1f623ec"
+          },
+          {
+            "name": "436ba87b-9c83-4389-a31b-ebd06a36be98",
+            "value": "{\"Expression\":\"\"}"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Column",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "0060d79c-ff40-4563-ae77-4b2f9fb5a1d7",
+            "sourceColumn": "[Column]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "45c8010d-4854-4da4-8388-3a23c122c67e",
+        "measures": [
+          {
+            "name": "Selected VTR %",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "",
+              "VAR v = SELECTEDVALUE('Voters Turn Out'[VTR %])",
+              "RETURN IF(ISBLANK(v), \"No Selection\", v)"
+            ],
+            "lineageTag": "10326753-7098-48e3-98a9-0d937fb8ef3c"
+          },
+          {
+            "name": "Total Seats Won",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM('Party Wise Seats Won'[Seat Won]),",
+              "    ALLEXCEPT('Party Wise Seats Won', 'Party Wise Seats Won'[State Name], 'Party Wise Seats Won'[Party Name])",
+              ")",
+              ""
+            ],
+            "formatString": "0",
+            "lineageTag": "535692f6-4b7c-42aa-8b4c-408f8952f3ce"
+          },
+          {
+            "name": "Sum of Polling stations where repoll held",
+            "expression": "COALESCE(SUM('Repoll'[Total No. of Polling Station Where Repoll Held]),0)",
+            "formatString": "0",
+            "lineageTag": "d003f4bc-5163-4847-8e48-cf1fa696b878"
+          },
+          {
+            "name": "Gauge",
+            "expression": [
+              "",
+              "VAR seats = [Seats_Won_Selected]",
+              "VAR state = SELECTEDVALUE('State Wise Seats Won'[STATE NAME])",
+              "VAR party = SELECTEDVALUE('State Wise Seats Won'[Party Name])",
+              "RETURN",
+              "IF(",
+              "    ISBLANK(seats) || ISBLANK(state) || ISBLANK(party),",
+              "    \"Select State & Party\",",
+              "    party & \" won \" & seats & \" seats in \" & state",
+              ")",
+              "",
+              "",
+              ""
+            ],
+            "lineageTag": "4ee1e472-ea3b-4ba4-8aa9-8f86c2990800"
+          },
+          {
+            "name": "Seats_Won_Selected",
+            "expression": [
+              "",
+              "CALCULATE(",
+              "    SUM('State Wise Seats Won'[Seats Won])",
+              ")",
+              ""
+            ],
+            "formatString": "0",
+            "lineageTag": "841ce021-c978-4ec5-81ca-636e593be87f"
+          },
+          {
+            "name": "Measure",
+            "expression": "82",
+            "formatString": "0",
+            "lineageTag": "8478ed82-db24-418e-bf62-2b5a1e0b67a6"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Measures Table",
+            "mode": "import",
+            "source": {
+              "expression": "Row(\"Column\", BLANK())",
+              "type": "calculated"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
